@@ -204,6 +204,34 @@ async def main():
         logging.info("=" * 50)
 
 
+def get_day_word(days: int) -> str:
+    """
+    Возвращает правильную форму слова 'день' для заданного числа.
+    
+    Примеры:
+        get_day_word(1)  -> '1 день'
+        get_day_word(2)  -> '2 дня'
+        get_day_word(5)  -> '5 дней'
+        get_day_word(21) -> '21 день'
+        get_day_word(22) -> '22 дня'
+        get_day_word(11) -> '11 дней'
+    """
+    days = abs(days)
+    last_two = days % 100
+    last_one = days % 10
+
+    # 11-14 — всегда "дней" (исключение из правила)
+    if 11 <= last_two <= 14:
+        word = "дней"
+    elif last_one == 1:
+        word = "день"
+    elif last_one in (2, 3, 4):
+        word = "дня"
+    else:
+        word = "дней"
+
+    return f"{days} {word}"
+
 async def _safe_send(bot: Bot, chat_id: int, text: str) -> bool:
     """Отправляет сообщение, не роняя основной цикл при ошибке Telegram."""
     try:
